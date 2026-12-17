@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лабораторная работа №5 — основы JavaScript и проектирование компонентов">
+  <title>Лабораторная работа №5 — JavaScript</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Лабораторная работа №5</p>
+        <h1 data-i18n="title">JavaScript: интерактивные компоненты</h1>
+        <p class="subtitle" data-i18n="subtitle">Вариант 6 · Семь компонентов на одной странице</p>
+      </div>
+      <button class="language-button" id="languageToggle" type="button" aria-label="Переключить язык">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="intro-mark">JS</span>
+      <div>
+        <h2 data-i18n="introTitle">Демонстрационная панель</h2>
+        <p data-i18n="introText">Каждая карточка — отдельный независимый компонент, работающий на чистом JavaScript.</p>
+      </div>
+    </section>
+
+    <section class="components-grid" aria-label="Интерактивные компоненты">
+      <!-- Компонент 1. Счётчик кликов -->
+      <article class="card" id="counter">
+        <div class="card-heading">
+          <span class="component-number">01</span>
+          <div>
+            <h2 data-i18n="counterTitle">Счётчик кликов</h2>
+            <p data-i18n="counterDesc">Изменяйте значение с помощью кнопок.</p>
+          </div>
+        </div>
+        <output class="counter-value" id="counterValue" aria-live="polite">0</output>
+        <div class="button-row">
+          <button class="button button-primary" id="incrementButton" type="button" data-i18n="increment">Увеличить</button>
+          <button class="button button-secondary" id="decrementButton" type="button" data-i18n="decrement">Уменьшить</button>
+          <button class="button button-ghost" id="resetCounterButton" type="button" data-i18n="reset">Сбросить</button>
+        </div>
+      </article>
+
+      <!-- Компонент 4. Калькулятор -->
+      <article class="card" id="calculator">
+        <div class="card-heading">
+          <span class="component-number">04</span>
+          <div>
+            <h2 data-i18n="calculatorTitle">Калькулятор</h2>
+            <p data-i18n="calculatorDesc">Базовые арифметические операции.</p>
+          </div>
+        </div>
+        <label class="field-label" for="firstNumber" data-i18n="firstNumber">Первое число</label>
+        <input class="text-input" id="firstNumber" type="number" step="any" placeholder="Например, 12">
+        <label class="field-label" for="operation" data-i18n="operation">Операция</label>
+        <select class="text-input" id="operation">
+          <option value="add">+</option>
+          <option value="subtract">−</option>
+          <option value="multiply">×</option>
+          <option value="divide">÷</option>
+        </select>
+        <label class="field-label" for="secondNumber" data-i18n="secondNumber">Второе число</label>
+        <input class="text-input" id="secondNumber" type="number" step="any" placeholder="Например, 3">
+        <button class="button button-primary full-width" id="calculateButton" type="button" data-i18n="calculate">Вычислить</button>
+        <p class="result-line"><span data-i18n="result">Результат:</span> <strong id="calculatorResult" aria-live="polite">—</strong></p>
+      </article>
+
+      <!-- Компонент 6. Модальное окно -->
+      <article class="card" id="modalComponent">
+        <div class="card-heading">
+          <span class="component-number">06</span>
+          <div>
+            <h2 data-i18n="modalTitle">Модальное окно</h2>
+            <p data-i18n="modalDesc">Окно поверх основного содержимого страницы.</p>
+          </div>
+        </div>
+        <div class="demo-panel">
+          <span class="demo-icon">▣</span>
+          <p data-i18n="modalPreview">Нажмите кнопку, чтобы открыть окно.</p>
+        </div>
+        <button class="button button-primary full-width" id="openModalButton" type="button" data-i18n="openModal">Открыть модальное окно</button>
+      </article>
+
+      <!-- Компонент 8. Вкладки -->
+      <article class="card" id="tabsComponent">
+        <div class="card-heading">
+          <span class="component-number">08</span>
+          <div>
+            <h2 data-i18n="tabsTitle">Вкладки</h2>
+            <p data-i18n="tabsDesc">Переключение между информационными блоками.</p>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Демонстрационные вкладки">
+          <button class="tab-button active" id="tabAbout" role="tab" aria-selected="true" aria-controls="tabPanel" data-tab="about" type="button" data-i18n="tabAbout">О проекте</button>
+          <button class="tab-button" id="tabHtml" role="tab" aria-selected="false" aria-controls="tabPanel" data-tab="html" type="button">HTML</button>
+          <button class="tab-button" id="tabJs" role="tab" aria-selected="false" aria-controls="tabPanel" data-tab="js" type="button">JavaScript</button>
+        </div>
+        <div class="tab-panel" id="tabPanel" role="tabpanel" aria-labelledby="tabAbout" tabindex="0">
+          <h3 id="tabPanelTitle" data-i18n="aboutHeading">О проекте</h3>
+          <p id="tabPanelText" data-i18n="aboutText">Это учебная страница, демонстрирующая работу независимых интерактивных компонентов.</p>
+        </div>
+      </article>
+
+      <!-- Компонент 11. Переключатель языка -->
+      <article class="card" id="languageComponent">
+        <div class="card-heading">
+          <span class="component-number">11</span>
+          <div>
+            <h2 data-i18n="languageTitle">Переключатель языка</h2>
+            <p data-i18n="languageDesc">Изменение языка интерфейса страницы.</p>
+          </div>
+        </div>
+        <div class="language-preview">
+          <span class="language-globe">◎</span>
+          <div>
+            <strong id="currentLanguage">Русский</strong>
+            <p data-i18n="languageHint">Язык можно изменить кнопкой в шапке страницы.</p>
+          </div>
+        </div>
+        <button class="button button-secondary full-width" id="languageToggleSecondary" type="button" data-i18n="switchLanguage">Переключить на English</button>
+      </article>
+
+      <!-- Компонент 12. Toast -->
+      <article class="card" id="toastComponent">
+        <div class="card-heading">
+          <span class="component-number">12</span>
+          <div>
+            <h2 data-i18n="toastTitle">Toast-уведомление</h2>
+            <p data-i18n="toastDesc">Краткое сообщение, которое исчезает автоматически.</p>
+          </div>
+        </div>
+        <div class="demo-panel">
+          <span class="demo-icon">✦</span>
+          <p data-i18n="toastPreview">Уведомление появится в углу экрана.</p>
+        </div>
+        <button class="button button-primary full-width" id="showToastButton" type="button" data-i18n="showToast">Показать уведомление</button>
+      </article>
+
+      <!-- Компонент 17. Оценка звёздочками -->
+      <article class="card" id="ratingComponent">
+        <div class="card-heading">
+          <span class="component-number">17</span>
+          <div>
+            <h2 data-i18n="ratingTitle">Оценка звёздочками</h2>
+            <p data-i18n="ratingDesc">Выберите оценку от одного до пяти.</p>
+          </div>
+        </div>
+        <div class="stars" id="ratingStars" role="group" aria-label="Оценка от 1 до 5">
+          <button class="star-button" type="button" data-rating="1" aria-label="1 звезда">★</button>
+          <button class="star-button" type="button" data-rating="2" aria-label="2 звезды">★</button>
+          <button class="star-button" type="button" data-rating="3" aria-label="3 звезды">★</button>
+          <button class="star-button" type="button" data-rating="4" aria-label="4 звезды">★</button>
+          <button class="star-button" type="button" data-rating="5" aria-label="5 звёзд">★</button>
+        </div>
+        <p class="rating-result" id="ratingResult" aria-live="polite" data-i18n="ratingNotSelected">Оценка пока не выбрана</p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <p data-i18n="footer">Лабораторная работа №5 · Основы JavaScript и проектирования компонентов</p>
+    </footer>
+  </main>
+
+  <!-- Разметка модального окна -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal-window" id="modalWindow" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <button class="modal-close" id="closeModalButton" type="button" aria-label="Закрыть">×</button>
+      <span class="modal-symbol">✧</span>
+      <h2 id="modalHeading" data-i18n="modalHeading">Модальное окно открыто</h2>
+      <p data-i18n="modalBody">Это пример отдельного слоя интерфейса. Закройте его кнопкой, клавишей Escape или нажатием на затемнённый фон.</p>
+      <button class="button button-primary" id="modalOkButton" type="button" data-i18n="understood">Понятно</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
